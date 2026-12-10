@@ -8,9 +8,8 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { ApiError } from "./api";
 import { App } from "./App";
+import { cspNonce } from "./csp";
 
-// The CSP only allows <style> elements carrying this request's nonce (ADR-0021).
-const nonce = document.querySelector<HTMLMetaElement>('meta[name="csp-nonce"]')?.content ?? "";
 
 const theme = createTheme({
   primaryColor: "indigo",
@@ -35,7 +34,7 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <MantineProvider theme={theme} defaultColorScheme="auto" getStyleNonce={() => nonce}>
+    <MantineProvider theme={theme} defaultColorScheme="auto" getStyleNonce={() => cspNonce}>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <App />

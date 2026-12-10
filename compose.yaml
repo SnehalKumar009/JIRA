@@ -193,7 +193,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-    mem_limit: 64m
+    # 64m measured at 90% in M2 (TLS session cache, compression encoders).
+    mem_limit: 128m
     restart: on-failure:5
     logging: *logging
 

@@ -5,9 +5,19 @@ package dev.tracker.jooq;
 
 
 import dev.tracker.jooq.tables.AuditEvent;
+import dev.tracker.jooq.tables.ChangeGroup;
+import dev.tracker.jooq.tables.ChangeItem;
+import dev.tracker.jooq.tables.Comment;
 import dev.tracker.jooq.tables.GroupMembership;
+import dev.tracker.jooq.tables.Issue;
+import dev.tracker.jooq.tables.IssueComponent;
 import dev.tracker.jooq.tables.OidcSession;
+import dev.tracker.jooq.tables.OutboxEvent;
 import dev.tracker.jooq.tables.PersonalAccessToken;
+import dev.tracker.jooq.tables.Priority;
+import dev.tracker.jooq.tables.ProjectKey;
+import dev.tracker.jooq.tables.RoleActor;
+import dev.tracker.jooq.tables.WorkflowVersion;
 
 import org.jooq.Index;
 import org.jooq.OrderField;
@@ -27,8 +37,32 @@ public class Indexes {
 
     public static final Index AUDIT_EVENT_ACTION_IDX = Internal.createIndex(DSL.name("audit_event_action_idx"), AuditEvent.AUDIT_EVENT, new OrderField[] { AuditEvent.AUDIT_EVENT.ACTION, AuditEvent.AUDIT_EVENT.ID.desc() }, false);
     public static final Index AUDIT_EVENT_ACTOR_IDX = Internal.createIndex(DSL.name("audit_event_actor_idx"), AuditEvent.AUDIT_EVENT, new OrderField[] { AuditEvent.AUDIT_EVENT.ACTOR_USER_ID, AuditEvent.AUDIT_EVENT.ID.desc() }, false);
+    public static final Index CHANGE_GROUP_ISSUE_IDX = Internal.createIndex(DSL.name("change_group_issue_idx"), ChangeGroup.CHANGE_GROUP, new OrderField[] { ChangeGroup.CHANGE_GROUP.ISSUE_ID, ChangeGroup.CHANGE_GROUP.CREATED_AT }, false);
+    public static final Index CHANGE_ITEM_GROUP_IDX = Internal.createIndex(DSL.name("change_item_group_idx"), ChangeItem.CHANGE_ITEM, new OrderField[] { ChangeItem.CHANGE_ITEM.GROUP_ID }, false);
+    public static final Index COMMENT_ISSUE_IDX = Internal.createIndex(DSL.name("comment_issue_idx"), Comment.COMMENT, new OrderField[] { Comment.COMMENT.ISSUE_ID, Comment.COMMENT.CREATED_AT }, false);
     public static final Index GROUP_MEMBERSHIP_USER_IDX = Internal.createIndex(DSL.name("group_membership_user_idx"), GroupMembership.GROUP_MEMBERSHIP, new OrderField[] { GroupMembership.GROUP_MEMBERSHIP.USER_ID }, false);
+    public static final Index ISSUE_ASSIGNEE_IDX = Internal.createIndex(DSL.name("issue_assignee_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.ASSIGNEE_ID }, false);
+    public static final Index ISSUE_COMPONENT_COMPONENT_IDX = Internal.createIndex(DSL.name("issue_component_component_idx"), IssueComponent.ISSUE_COMPONENT, new OrderField[] { IssueComponent.ISSUE_COMPONENT.COMPONENT_ID }, false);
+    public static final Index ISSUE_CREATED_IDX = Internal.createIndex(DSL.name("issue_created_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.CREATED_AT.desc(), Issue.ISSUE.ID }, false);
+    public static final Index ISSUE_LABELS_IDX = Internal.createIndex(DSL.name("issue_labels_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.LABELS }, false);
+    public static final Index ISSUE_PARENT_IDX = Internal.createIndex(DSL.name("issue_parent_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.PARENT_ID }, false);
+    public static final Index ISSUE_PROJECT_CREATED_IDX = Internal.createIndex(DSL.name("issue_project_created_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.PROJECT_ID, Issue.ISSUE.CREATED_AT.desc(), Issue.ISSUE.ID }, false);
+    public static final Index ISSUE_PROJECT_IDX = Internal.createIndex(DSL.name("issue_project_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.PROJECT_ID, Issue.ISSUE.NUMBER.desc() }, false);
+    public static final Index ISSUE_PROJECT_STATUS_IDX = Internal.createIndex(DSL.name("issue_project_status_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.PROJECT_ID, Issue.ISSUE.STATUS_ID }, false);
+    public static final Index ISSUE_PROJECT_STATUS_RANK_IDX = Internal.createIndex(DSL.name("issue_project_status_rank_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.PROJECT_ID, Issue.ISSUE.STATUS_ID, Issue.ISSUE.RANK, Issue.ISSUE.ID }, false);
+    public static final Index ISSUE_RANK_IDX = Internal.createIndex(DSL.name("issue_rank_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.RANK, Issue.ISSUE.ID }, false);
+    public static final Index ISSUE_REPORTER_IDX = Internal.createIndex(DSL.name("issue_reporter_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.REPORTER_ID }, false);
+    public static final Index ISSUE_STATUS_IDX = Internal.createIndex(DSL.name("issue_status_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.STATUS_ID }, false);
+    public static final Index ISSUE_UPDATED_IDX = Internal.createIndex(DSL.name("issue_updated_idx"), Issue.ISSUE, new OrderField[] { Issue.ISSUE.UPDATED_AT.desc(), Issue.ISSUE.ID }, false);
     public static final Index OIDC_SESSION_SID_IDX = Internal.createIndex(DSL.name("oidc_session_sid_idx"), OidcSession.OIDC_SESSION, new OrderField[] { OidcSession.OIDC_SESSION.ISSUER, OidcSession.OIDC_SESSION.SID }, false);
     public static final Index OIDC_SESSION_SUBJECT_IDX = Internal.createIndex(DSL.name("oidc_session_subject_idx"), OidcSession.OIDC_SESSION, new OrderField[] { OidcSession.OIDC_SESSION.ISSUER, OidcSession.OIDC_SESSION.SUBJECT }, false);
+    public static final Index OUTBOX_EVENT_PENDING_IDX = Internal.createIndex(DSL.name("outbox_event_pending_idx"), OutboxEvent.OUTBOX_EVENT, new OrderField[] { OutboxEvent.OUTBOX_EVENT.ID }, false);
     public static final Index PERSONAL_ACCESS_TOKEN_USER_IDX = Internal.createIndex(DSL.name("personal_access_token_user_idx"), PersonalAccessToken.PERSONAL_ACCESS_TOKEN, new OrderField[] { PersonalAccessToken.PERSONAL_ACCESS_TOKEN.USER_ID }, false);
+    public static final Index PRIORITY_ONE_DEFAULT = Internal.createIndex(DSL.name("priority_one_default"), Priority.PRIORITY, new OrderField[] { Priority.PRIORITY.IS_DEFAULT }, true);
+    public static final Index PROJECT_KEY_ONE_CURRENT = Internal.createIndex(DSL.name("project_key_one_current"), ProjectKey.PROJECT_KEY, new OrderField[] { ProjectKey.PROJECT_KEY.PROJECT_ID }, true);
+    public static final Index ROLE_ACTOR_GROUP_IDX = Internal.createIndex(DSL.name("role_actor_group_idx"), RoleActor.ROLE_ACTOR, new OrderField[] { RoleActor.ROLE_ACTOR.GROUP_ID }, false);
+    public static final Index ROLE_ACTOR_GROUP_ONCE = Internal.createIndex(DSL.name("role_actor_group_once"), RoleActor.ROLE_ACTOR, new OrderField[] { RoleActor.ROLE_ACTOR.PROJECT_ID, RoleActor.ROLE_ACTOR.ROLE_ID, RoleActor.ROLE_ACTOR.GROUP_ID }, true);
+    public static final Index ROLE_ACTOR_USER_IDX = Internal.createIndex(DSL.name("role_actor_user_idx"), RoleActor.ROLE_ACTOR, new OrderField[] { RoleActor.ROLE_ACTOR.USER_ID }, false);
+    public static final Index ROLE_ACTOR_USER_ONCE = Internal.createIndex(DSL.name("role_actor_user_once"), RoleActor.ROLE_ACTOR, new OrderField[] { RoleActor.ROLE_ACTOR.PROJECT_ID, RoleActor.ROLE_ACTOR.ROLE_ID, RoleActor.ROLE_ACTOR.USER_ID }, true);
+    public static final Index WORKFLOW_ONE_DRAFT = Internal.createIndex(DSL.name("workflow_one_draft"), WorkflowVersion.WORKFLOW_VERSION, new OrderField[] { WorkflowVersion.WORKFLOW_VERSION.WORKFLOW_ID }, true);
 }

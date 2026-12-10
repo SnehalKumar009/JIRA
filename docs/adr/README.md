@@ -30,6 +30,11 @@ Records are immutable once accepted — to change a decision, add a new ADR that
 | [0023](0023-keycloak-config-cli.md) | Keycloak realm as code with keycloak-config-cli | Accepted |
 | [0024](0024-personal-access-tokens.md) | Personal access tokens | Accepted |
 | [0025](0025-session-lifecycle.md) | Session lifecycle — back-channel logout plus revalidation | Accepted |
+| [0026](0026-projects-and-permissions.md) | Projects, roles and permission resolution | Accepted |
+| [0027](0027-configuration-engine.md) | The configuration engine | Accepted |
+| [0028](0028-issues.md) | Issues, transitions and history | Accepted |
+| [0029](0029-jql-search.md) | JQL search | Accepted |
+| [0030](0030-kanban-boards-and-rank.md) | Kanban boards and rank | Accepted |
 
 ## Template
 

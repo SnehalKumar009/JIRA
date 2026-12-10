@@ -99,6 +99,8 @@ Sizes are relative to each other, not time estimates.
 
 ### M2 — Projects & access
 
+**Status:** Built 2026-12-10 — exit criteria verified in integration tests against a real Keycloak: the full role × operation matrix through sessions and access tokens, the exact permission set per role, group-based access following Keycloak membership at next sign-in, and immediate effect of role changes (ADR-0026). Editing permission schemes stays P2 as planned, so "permission-scheme changes" have nothing to audit yet.
+
 **Goal:** projects exist and the permission model decides who can do what.
 
 **Scope**
@@ -121,6 +123,8 @@ Sizes are relative to each other, not time estimates.
 
 ### M3 — Configuration engine
 
+**Status:** Built 2026-12-10 — exit criteria verified in integration tests: a workflow is created, published and attached to a project through a scheme; invalid configurations are rejected with reasons (draft-only workflow in a scheme, initial status outside the workflow, unreachable statuses, unknown rules, bad issue type schemes); removing a status from a workflow in use is blocked. Published versions are immutable in the database itself (ADR-0027). Scope addition: read-only configuration pages for admins (decision M3-4).
+
 **Goal:** the "scheme" layer works — projects get their issue types, workflows, and fields through schemes.
 
 **Scope**
@@ -142,6 +146,8 @@ Sizes are relative to each other, not time estimates.
 ---
 
 ### M4 — Issues
+
+**Status:** Built 2026-12-10 — exit criteria verified: 20 parallel creates get keys 1–20 with no gaps; concurrent edits get 409, never an overwrite; history reads correctly after renaming a priority and deactivating a user; invariants tested (types in scheme, hierarchy, resolution ⇔ Done, one history group and one outbox event per change, append-only history); issue view and lists answer in under 135 ms on the scale dataset (100 projects × 1,000 issues, `scripts/scale-test.sh`, also in CI). Decisions M4-1…4 and design in ADR-0028.
 
 **Goal:** the full issue lifecycle, correctly audited.
 
@@ -169,6 +175,8 @@ Sizes are relative to each other, not time estimates.
 
 ### M5 — JQL search
 
+**Status:** Built 2026-12-10 — exit criteria verified: parser suite of 26 valid and invalid queries with exact error columns; permission isolation tested through search (by project, key, parent, OR) and direct fetch; common queries answer in under 100 ms on the scale dataset (100,000 issues, in `scripts/scale-test.sh` and CI). Scope: the planned core plus IS [NOT] EMPTY (decision M5-1); search page and JQL project Issues tab (M5-2). Design in ADR-0029.
+
 **Goal:** a real query language over issues, filtered by permissions.
 
 **Scope**
@@ -194,8 +202,19 @@ Sizes are relative to each other, not time estimates.
 
 **Goal:** the classic board, built on everything before it.
 
+**Status:** Built 2026-12-10. Exit criteria verified:
+- A forbidden move is rejected with the reason: the assignee can't Approve their own work, Start progress needs an assignee, and a Viewer can't move cards.
+- Re-ranking rewrites only the moved issue; the rebalancing test keeps order and shortens ranks.
+- The board loads in about 0.03 s on a 1,000-issue project of the 100,000-issue scale dataset (`scripts/scale-test.sh`).
+
+Scope changes:
+- Boards belong to projects with their own JQL, instead of a saved filter (decision M6-1).
+- Every project gets a default board (M6-2).
+
+Design in ADR-0030.
+
 **Scope**
-- Board defined by a filter (M5); visibility follows permission filtering
+- Board defined by a filter (M5); visibility follows permission filtering (built as: project boards with their own JQL, ADR-0030)
 - Columns mapped to statuses; WIP limits (shown and warned)
 - Drag across columns runs the workflow transition, honouring conditions and validators
 - Drag within a column re-ranks using **LexoRank** (D9), including rebalancing

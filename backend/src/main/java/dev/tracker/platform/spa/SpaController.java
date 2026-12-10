@@ -29,7 +29,7 @@ class SpaController {
     private volatile @Nullable String template;
 
     // Client-side routes. Keep in step with the router in frontend/src.
-    @GetMapping({"/", "/index.html", "/settings/**"})
+    @GetMapping({"/", "/index.html", "/settings/**", "/projects", "/projects/**", "/issues/**", "/search", "/boards/**", "/admin/**"})
     ResponseEntity<String> index(HttpServletRequest request) {
         String nonce = Objects.requireNonNull(CspNonce.of(request), "CSP nonce filter did not run");
         return ResponseEntity.ok()

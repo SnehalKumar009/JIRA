@@ -3,7 +3,6 @@
 # Refuses to overwrite an existing .env — secrets in it are already baked into the database volume.
 source "$(dirname "$0")/lib.sh"
 
-ENV_FILE="$REPO_ROOT/.env"
 [[ -e "$ENV_FILE" ]] && { log ".env already exists — leaving it untouched"; exit 0; }
 
 umask 077

@@ -6,6 +6,8 @@ export class ApiError extends Error {
     readonly status: number,
     message: string,
     readonly requestId?: string,
+    /** The full problem-details body, for errors that carry more (e.g. JQL line and column). */
+    readonly problem?: Record<string, unknown>,
   ) {
     super(message);
   }
@@ -35,14 +37,15 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (!response.ok) {
     let detail = `Request failed (${response.status})`;
     let requestId: string | undefined;
+    let problem: Record<string, unknown> | undefined;
     try {
-      const problem = (await response.json()) as { detail?: string; requestId?: string };
-      detail = problem.detail ?? detail;
-      requestId = problem.requestId;
+      problem = (await response.json()) as Record<string, unknown>;
+      detail = typeof problem.detail === "string" ? problem.detail : detail;
+      requestId = typeof problem.requestId === "string" ? problem.requestId : undefined;
     } catch {
       // Not a problem-details body; keep the generic message.
     }
-    throw new ApiError(response.status, detail, requestId);
+    throw new ApiError(response.status, detail, requestId, problem);
   }
   if (response.status === 204) {
     return undefined as T;

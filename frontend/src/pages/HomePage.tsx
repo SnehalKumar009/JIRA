@@ -1,4 +1,5 @@
-import { Badge, Card, Container, Group, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { Anchor, Badge, Card, Container, Group, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { Link } from "react-router";
 import type { Me } from "../auth";
 
 export function HomePage({ me }: { me: Me }) {
@@ -6,7 +7,9 @@ export function HomePage({ me }: { me: Me }) {
     <Container size="md">
       <Stack>
         <Title order={2}>Welcome, {me.displayName}</Title>
-        <Text c="dimmed">Projects and issues arrive in the next milestones.</Text>
+        <Text c="dimmed">
+          Your projects are under <Anchor component={Link} to="/projects">Projects</Anchor>. Issues arrive in milestone M4.
+        </Text>
         <SimpleGrid cols={{ base: 1, sm: 2 }}>
           <Card withBorder>
             <Stack gap="xs">

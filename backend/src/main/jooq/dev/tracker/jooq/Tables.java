@@ -7,10 +7,47 @@ package dev.tracker.jooq;
 import dev.tracker.jooq.tables.AppGroup;
 import dev.tracker.jooq.tables.AppUser;
 import dev.tracker.jooq.tables.AuditEvent;
+import dev.tracker.jooq.tables.Board;
+import dev.tracker.jooq.tables.BoardColumn;
+import dev.tracker.jooq.tables.BoardColumnStatus;
+import dev.tracker.jooq.tables.ChangeGroup;
+import dev.tracker.jooq.tables.ChangeItem;
+import dev.tracker.jooq.tables.Comment;
+import dev.tracker.jooq.tables.Component;
+import dev.tracker.jooq.tables.FieldContext;
+import dev.tracker.jooq.tables.FieldDefinition;
+import dev.tracker.jooq.tables.FieldOption;
 import dev.tracker.jooq.tables.GroupMembership;
+import dev.tracker.jooq.tables.Issue;
+import dev.tracker.jooq.tables.IssueComponent;
+import dev.tracker.jooq.tables.IssueCounter;
+import dev.tracker.jooq.tables.IssueType;
+import dev.tracker.jooq.tables.IssueTypeScheme;
+import dev.tracker.jooq.tables.IssueTypeSchemeEntry;
 import dev.tracker.jooq.tables.OidcSession;
+import dev.tracker.jooq.tables.OutboxEvent;
+import dev.tracker.jooq.tables.PermissionGrant;
+import dev.tracker.jooq.tables.PermissionScheme;
 import dev.tracker.jooq.tables.PersonalAccessToken;
+import dev.tracker.jooq.tables.Priority;
+import dev.tracker.jooq.tables.Project;
+import dev.tracker.jooq.tables.ProjectConfig;
+import dev.tracker.jooq.tables.ProjectKey;
+import dev.tracker.jooq.tables.ProjectPermissionScheme;
+import dev.tracker.jooq.tables.ProjectRole;
+import dev.tracker.jooq.tables.QuickFilter;
+import dev.tracker.jooq.tables.Resolution;
+import dev.tracker.jooq.tables.RoleActor;
+import dev.tracker.jooq.tables.SavedFilter;
+import dev.tracker.jooq.tables.Status;
 import dev.tracker.jooq.tables.SystemMetadata;
+import dev.tracker.jooq.tables.Workflow;
+import dev.tracker.jooq.tables.WorkflowScheme;
+import dev.tracker.jooq.tables.WorkflowSchemeEntry;
+import dev.tracker.jooq.tables.WorkflowTransition;
+import dev.tracker.jooq.tables.WorkflowTransitionFrom;
+import dev.tracker.jooq.tables.WorkflowVersion;
+import dev.tracker.jooq.tables.WorkflowVersionStatus;
 
 
 /**
@@ -35,9 +72,89 @@ public class Tables {
     public static final AuditEvent AUDIT_EVENT = AuditEvent.AUDIT_EVENT;
 
     /**
+     * The table <code>public.board</code>.
+     */
+    public static final Board BOARD = Board.BOARD;
+
+    /**
+     * The table <code>public.board_column</code>.
+     */
+    public static final BoardColumn BOARD_COLUMN = BoardColumn.BOARD_COLUMN;
+
+    /**
+     * The table <code>public.board_column_status</code>.
+     */
+    public static final BoardColumnStatus BOARD_COLUMN_STATUS = BoardColumnStatus.BOARD_COLUMN_STATUS;
+
+    /**
+     * The table <code>public.change_group</code>.
+     */
+    public static final ChangeGroup CHANGE_GROUP = ChangeGroup.CHANGE_GROUP;
+
+    /**
+     * The table <code>public.change_item</code>.
+     */
+    public static final ChangeItem CHANGE_ITEM = ChangeItem.CHANGE_ITEM;
+
+    /**
+     * The table <code>public.comment</code>.
+     */
+    public static final Comment COMMENT = Comment.COMMENT;
+
+    /**
+     * The table <code>public.component</code>.
+     */
+    public static final Component COMPONENT = Component.COMPONENT;
+
+    /**
+     * The table <code>public.field_context</code>.
+     */
+    public static final FieldContext FIELD_CONTEXT = FieldContext.FIELD_CONTEXT;
+
+    /**
+     * The table <code>public.field_definition</code>.
+     */
+    public static final FieldDefinition FIELD_DEFINITION = FieldDefinition.FIELD_DEFINITION;
+
+    /**
+     * The table <code>public.field_option</code>.
+     */
+    public static final FieldOption FIELD_OPTION = FieldOption.FIELD_OPTION;
+
+    /**
      * The table <code>public.group_membership</code>.
      */
     public static final GroupMembership GROUP_MEMBERSHIP = GroupMembership.GROUP_MEMBERSHIP;
+
+    /**
+     * The table <code>public.issue</code>.
+     */
+    public static final Issue ISSUE = Issue.ISSUE;
+
+    /**
+     * The table <code>public.issue_component</code>.
+     */
+    public static final IssueComponent ISSUE_COMPONENT = IssueComponent.ISSUE_COMPONENT;
+
+    /**
+     * The table <code>public.issue_counter</code>.
+     */
+    public static final IssueCounter ISSUE_COUNTER = IssueCounter.ISSUE_COUNTER;
+
+    /**
+     * The table <code>public.issue_type</code>.
+     */
+    public static final IssueType ISSUE_TYPE = IssueType.ISSUE_TYPE;
+
+    /**
+     * The table <code>public.issue_type_scheme</code>.
+     */
+    public static final IssueTypeScheme ISSUE_TYPE_SCHEME = IssueTypeScheme.ISSUE_TYPE_SCHEME;
+
+    /**
+     * The table <code>public.issue_type_scheme_entry</code>.
+     */
+    public static final IssueTypeSchemeEntry ISSUE_TYPE_SCHEME_ENTRY = IssueTypeSchemeEntry.ISSUE_TYPE_SCHEME_ENTRY;
 
     /**
      * The table <code>public.oidc_session</code>.
@@ -45,12 +162,117 @@ public class Tables {
     public static final OidcSession OIDC_SESSION = OidcSession.OIDC_SESSION;
 
     /**
+     * The table <code>public.outbox_event</code>.
+     */
+    public static final OutboxEvent OUTBOX_EVENT = OutboxEvent.OUTBOX_EVENT;
+
+    /**
+     * The table <code>public.permission_grant</code>.
+     */
+    public static final PermissionGrant PERMISSION_GRANT = PermissionGrant.PERMISSION_GRANT;
+
+    /**
+     * The table <code>public.permission_scheme</code>.
+     */
+    public static final PermissionScheme PERMISSION_SCHEME = PermissionScheme.PERMISSION_SCHEME;
+
+    /**
      * The table <code>public.personal_access_token</code>.
      */
     public static final PersonalAccessToken PERSONAL_ACCESS_TOKEN = PersonalAccessToken.PERSONAL_ACCESS_TOKEN;
 
     /**
+     * The table <code>public.priority</code>.
+     */
+    public static final Priority PRIORITY = Priority.PRIORITY;
+
+    /**
+     * The table <code>public.project</code>.
+     */
+    public static final Project PROJECT = Project.PROJECT;
+
+    /**
+     * The table <code>public.project_config</code>.
+     */
+    public static final ProjectConfig PROJECT_CONFIG = ProjectConfig.PROJECT_CONFIG;
+
+    /**
+     * The table <code>public.project_key</code>.
+     */
+    public static final ProjectKey PROJECT_KEY = ProjectKey.PROJECT_KEY;
+
+    /**
+     * The table <code>public.project_permission_scheme</code>.
+     */
+    public static final ProjectPermissionScheme PROJECT_PERMISSION_SCHEME = ProjectPermissionScheme.PROJECT_PERMISSION_SCHEME;
+
+    /**
+     * The table <code>public.project_role</code>.
+     */
+    public static final ProjectRole PROJECT_ROLE = ProjectRole.PROJECT_ROLE;
+
+    /**
+     * The table <code>public.quick_filter</code>.
+     */
+    public static final QuickFilter QUICK_FILTER = QuickFilter.QUICK_FILTER;
+
+    /**
+     * The table <code>public.resolution</code>.
+     */
+    public static final Resolution RESOLUTION = Resolution.RESOLUTION;
+
+    /**
+     * The table <code>public.role_actor</code>.
+     */
+    public static final RoleActor ROLE_ACTOR = RoleActor.ROLE_ACTOR;
+
+    /**
+     * The table <code>public.saved_filter</code>.
+     */
+    public static final SavedFilter SAVED_FILTER = SavedFilter.SAVED_FILTER;
+
+    /**
+     * The table <code>public.status</code>.
+     */
+    public static final Status STATUS = Status.STATUS;
+
+    /**
      * The table <code>public.system_metadata</code>.
      */
     public static final SystemMetadata SYSTEM_METADATA = SystemMetadata.SYSTEM_METADATA;
+
+    /**
+     * The table <code>public.workflow</code>.
+     */
+    public static final Workflow WORKFLOW = Workflow.WORKFLOW;
+
+    /**
+     * The table <code>public.workflow_scheme</code>.
+     */
+    public static final WorkflowScheme WORKFLOW_SCHEME = WorkflowScheme.WORKFLOW_SCHEME;
+
+    /**
+     * The table <code>public.workflow_scheme_entry</code>.
+     */
+    public static final WorkflowSchemeEntry WORKFLOW_SCHEME_ENTRY = WorkflowSchemeEntry.WORKFLOW_SCHEME_ENTRY;
+
+    /**
+     * The table <code>public.workflow_transition</code>.
+     */
+    public static final WorkflowTransition WORKFLOW_TRANSITION = WorkflowTransition.WORKFLOW_TRANSITION;
+
+    /**
+     * The table <code>public.workflow_transition_from</code>.
+     */
+    public static final WorkflowTransitionFrom WORKFLOW_TRANSITION_FROM = WorkflowTransitionFrom.WORKFLOW_TRANSITION_FROM;
+
+    /**
+     * The table <code>public.workflow_version</code>.
+     */
+    public static final WorkflowVersion WORKFLOW_VERSION = WorkflowVersion.WORKFLOW_VERSION;
+
+    /**
+     * The table <code>public.workflow_version_status</code>.
+     */
+    public static final WorkflowVersionStatus WORKFLOW_VERSION_STATUS = WorkflowVersionStatus.WORKFLOW_VERSION_STATUS;
 }

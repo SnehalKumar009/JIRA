@@ -7,10 +7,47 @@ package dev.tracker.jooq;
 import dev.tracker.jooq.tables.AppGroup;
 import dev.tracker.jooq.tables.AppUser;
 import dev.tracker.jooq.tables.AuditEvent;
+import dev.tracker.jooq.tables.Board;
+import dev.tracker.jooq.tables.BoardColumn;
+import dev.tracker.jooq.tables.BoardColumnStatus;
+import dev.tracker.jooq.tables.ChangeGroup;
+import dev.tracker.jooq.tables.ChangeItem;
+import dev.tracker.jooq.tables.Comment;
+import dev.tracker.jooq.tables.Component;
+import dev.tracker.jooq.tables.FieldContext;
+import dev.tracker.jooq.tables.FieldDefinition;
+import dev.tracker.jooq.tables.FieldOption;
 import dev.tracker.jooq.tables.GroupMembership;
+import dev.tracker.jooq.tables.Issue;
+import dev.tracker.jooq.tables.IssueComponent;
+import dev.tracker.jooq.tables.IssueCounter;
+import dev.tracker.jooq.tables.IssueType;
+import dev.tracker.jooq.tables.IssueTypeScheme;
+import dev.tracker.jooq.tables.IssueTypeSchemeEntry;
 import dev.tracker.jooq.tables.OidcSession;
+import dev.tracker.jooq.tables.OutboxEvent;
+import dev.tracker.jooq.tables.PermissionGrant;
+import dev.tracker.jooq.tables.PermissionScheme;
 import dev.tracker.jooq.tables.PersonalAccessToken;
+import dev.tracker.jooq.tables.Priority;
+import dev.tracker.jooq.tables.Project;
+import dev.tracker.jooq.tables.ProjectConfig;
+import dev.tracker.jooq.tables.ProjectKey;
+import dev.tracker.jooq.tables.ProjectPermissionScheme;
+import dev.tracker.jooq.tables.ProjectRole;
+import dev.tracker.jooq.tables.QuickFilter;
+import dev.tracker.jooq.tables.Resolution;
+import dev.tracker.jooq.tables.RoleActor;
+import dev.tracker.jooq.tables.SavedFilter;
+import dev.tracker.jooq.tables.Status;
 import dev.tracker.jooq.tables.SystemMetadata;
+import dev.tracker.jooq.tables.Workflow;
+import dev.tracker.jooq.tables.WorkflowScheme;
+import dev.tracker.jooq.tables.WorkflowSchemeEntry;
+import dev.tracker.jooq.tables.WorkflowTransition;
+import dev.tracker.jooq.tables.WorkflowTransitionFrom;
+import dev.tracker.jooq.tables.WorkflowVersion;
+import dev.tracker.jooq.tables.WorkflowVersionStatus;
 
 import java.util.Arrays;
 import java.util.List;
@@ -50,9 +87,89 @@ public class Public extends SchemaImpl {
     public final AuditEvent AUDIT_EVENT = AuditEvent.AUDIT_EVENT;
 
     /**
+     * The table <code>public.board</code>.
+     */
+    public final Board BOARD = Board.BOARD;
+
+    /**
+     * The table <code>public.board_column</code>.
+     */
+    public final BoardColumn BOARD_COLUMN = BoardColumn.BOARD_COLUMN;
+
+    /**
+     * The table <code>public.board_column_status</code>.
+     */
+    public final BoardColumnStatus BOARD_COLUMN_STATUS = BoardColumnStatus.BOARD_COLUMN_STATUS;
+
+    /**
+     * The table <code>public.change_group</code>.
+     */
+    public final ChangeGroup CHANGE_GROUP = ChangeGroup.CHANGE_GROUP;
+
+    /**
+     * The table <code>public.change_item</code>.
+     */
+    public final ChangeItem CHANGE_ITEM = ChangeItem.CHANGE_ITEM;
+
+    /**
+     * The table <code>public.comment</code>.
+     */
+    public final Comment COMMENT = Comment.COMMENT;
+
+    /**
+     * The table <code>public.component</code>.
+     */
+    public final Component COMPONENT = Component.COMPONENT;
+
+    /**
+     * The table <code>public.field_context</code>.
+     */
+    public final FieldContext FIELD_CONTEXT = FieldContext.FIELD_CONTEXT;
+
+    /**
+     * The table <code>public.field_definition</code>.
+     */
+    public final FieldDefinition FIELD_DEFINITION = FieldDefinition.FIELD_DEFINITION;
+
+    /**
+     * The table <code>public.field_option</code>.
+     */
+    public final FieldOption FIELD_OPTION = FieldOption.FIELD_OPTION;
+
+    /**
      * The table <code>public.group_membership</code>.
      */
     public final GroupMembership GROUP_MEMBERSHIP = GroupMembership.GROUP_MEMBERSHIP;
+
+    /**
+     * The table <code>public.issue</code>.
+     */
+    public final Issue ISSUE = Issue.ISSUE;
+
+    /**
+     * The table <code>public.issue_component</code>.
+     */
+    public final IssueComponent ISSUE_COMPONENT = IssueComponent.ISSUE_COMPONENT;
+
+    /**
+     * The table <code>public.issue_counter</code>.
+     */
+    public final IssueCounter ISSUE_COUNTER = IssueCounter.ISSUE_COUNTER;
+
+    /**
+     * The table <code>public.issue_type</code>.
+     */
+    public final IssueType ISSUE_TYPE = IssueType.ISSUE_TYPE;
+
+    /**
+     * The table <code>public.issue_type_scheme</code>.
+     */
+    public final IssueTypeScheme ISSUE_TYPE_SCHEME = IssueTypeScheme.ISSUE_TYPE_SCHEME;
+
+    /**
+     * The table <code>public.issue_type_scheme_entry</code>.
+     */
+    public final IssueTypeSchemeEntry ISSUE_TYPE_SCHEME_ENTRY = IssueTypeSchemeEntry.ISSUE_TYPE_SCHEME_ENTRY;
 
     /**
      * The table <code>public.oidc_session</code>.
@@ -60,14 +177,119 @@ public class Public extends SchemaImpl {
     public final OidcSession OIDC_SESSION = OidcSession.OIDC_SESSION;
 
     /**
+     * The table <code>public.outbox_event</code>.
+     */
+    public final OutboxEvent OUTBOX_EVENT = OutboxEvent.OUTBOX_EVENT;
+
+    /**
+     * The table <code>public.permission_grant</code>.
+     */
+    public final PermissionGrant PERMISSION_GRANT = PermissionGrant.PERMISSION_GRANT;
+
+    /**
+     * The table <code>public.permission_scheme</code>.
+     */
+    public final PermissionScheme PERMISSION_SCHEME = PermissionScheme.PERMISSION_SCHEME;
+
+    /**
      * The table <code>public.personal_access_token</code>.
      */
     public final PersonalAccessToken PERSONAL_ACCESS_TOKEN = PersonalAccessToken.PERSONAL_ACCESS_TOKEN;
 
     /**
+     * The table <code>public.priority</code>.
+     */
+    public final Priority PRIORITY = Priority.PRIORITY;
+
+    /**
+     * The table <code>public.project</code>.
+     */
+    public final Project PROJECT = Project.PROJECT;
+
+    /**
+     * The table <code>public.project_config</code>.
+     */
+    public final ProjectConfig PROJECT_CONFIG = ProjectConfig.PROJECT_CONFIG;
+
+    /**
+     * The table <code>public.project_key</code>.
+     */
+    public final ProjectKey PROJECT_KEY = ProjectKey.PROJECT_KEY;
+
+    /**
+     * The table <code>public.project_permission_scheme</code>.
+     */
+    public final ProjectPermissionScheme PROJECT_PERMISSION_SCHEME = ProjectPermissionScheme.PROJECT_PERMISSION_SCHEME;
+
+    /**
+     * The table <code>public.project_role</code>.
+     */
+    public final ProjectRole PROJECT_ROLE = ProjectRole.PROJECT_ROLE;
+
+    /**
+     * The table <code>public.quick_filter</code>.
+     */
+    public final QuickFilter QUICK_FILTER = QuickFilter.QUICK_FILTER;
+
+    /**
+     * The table <code>public.resolution</code>.
+     */
+    public final Resolution RESOLUTION = Resolution.RESOLUTION;
+
+    /**
+     * The table <code>public.role_actor</code>.
+     */
+    public final RoleActor ROLE_ACTOR = RoleActor.ROLE_ACTOR;
+
+    /**
+     * The table <code>public.saved_filter</code>.
+     */
+    public final SavedFilter SAVED_FILTER = SavedFilter.SAVED_FILTER;
+
+    /**
+     * The table <code>public.status</code>.
+     */
+    public final Status STATUS = Status.STATUS;
+
+    /**
      * The table <code>public.system_metadata</code>.
      */
     public final SystemMetadata SYSTEM_METADATA = SystemMetadata.SYSTEM_METADATA;
+
+    /**
+     * The table <code>public.workflow</code>.
+     */
+    public final Workflow WORKFLOW = Workflow.WORKFLOW;
+
+    /**
+     * The table <code>public.workflow_scheme</code>.
+     */
+    public final WorkflowScheme WORKFLOW_SCHEME = WorkflowScheme.WORKFLOW_SCHEME;
+
+    /**
+     * The table <code>public.workflow_scheme_entry</code>.
+     */
+    public final WorkflowSchemeEntry WORKFLOW_SCHEME_ENTRY = WorkflowSchemeEntry.WORKFLOW_SCHEME_ENTRY;
+
+    /**
+     * The table <code>public.workflow_transition</code>.
+     */
+    public final WorkflowTransition WORKFLOW_TRANSITION = WorkflowTransition.WORKFLOW_TRANSITION;
+
+    /**
+     * The table <code>public.workflow_transition_from</code>.
+     */
+    public final WorkflowTransitionFrom WORKFLOW_TRANSITION_FROM = WorkflowTransitionFrom.WORKFLOW_TRANSITION_FROM;
+
+    /**
+     * The table <code>public.workflow_version</code>.
+     */
+    public final WorkflowVersion WORKFLOW_VERSION = WorkflowVersion.WORKFLOW_VERSION;
+
+    /**
+     * The table <code>public.workflow_version_status</code>.
+     */
+    public final WorkflowVersionStatus WORKFLOW_VERSION_STATUS = WorkflowVersionStatus.WORKFLOW_VERSION_STATUS;
 
     /**
      * No further instances allowed
@@ -88,10 +310,47 @@ public class Public extends SchemaImpl {
             AppGroup.APP_GROUP,
             AppUser.APP_USER,
             AuditEvent.AUDIT_EVENT,
+            Board.BOARD,
+            BoardColumn.BOARD_COLUMN,
+            BoardColumnStatus.BOARD_COLUMN_STATUS,
+            ChangeGroup.CHANGE_GROUP,
+            ChangeItem.CHANGE_ITEM,
+            Comment.COMMENT,
+            Component.COMPONENT,
+            FieldContext.FIELD_CONTEXT,
+            FieldDefinition.FIELD_DEFINITION,
+            FieldOption.FIELD_OPTION,
             GroupMembership.GROUP_MEMBERSHIP,
+            Issue.ISSUE,
+            IssueComponent.ISSUE_COMPONENT,
+            IssueCounter.ISSUE_COUNTER,
+            IssueType.ISSUE_TYPE,
+            IssueTypeScheme.ISSUE_TYPE_SCHEME,
+            IssueTypeSchemeEntry.ISSUE_TYPE_SCHEME_ENTRY,
             OidcSession.OIDC_SESSION,
+            OutboxEvent.OUTBOX_EVENT,
+            PermissionGrant.PERMISSION_GRANT,
+            PermissionScheme.PERMISSION_SCHEME,
             PersonalAccessToken.PERSONAL_ACCESS_TOKEN,
-            SystemMetadata.SYSTEM_METADATA
+            Priority.PRIORITY,
+            Project.PROJECT,
+            ProjectConfig.PROJECT_CONFIG,
+            ProjectKey.PROJECT_KEY,
+            ProjectPermissionScheme.PROJECT_PERMISSION_SCHEME,
+            ProjectRole.PROJECT_ROLE,
+            QuickFilter.QUICK_FILTER,
+            Resolution.RESOLUTION,
+            RoleActor.ROLE_ACTOR,
+            SavedFilter.SAVED_FILTER,
+            Status.STATUS,
+            SystemMetadata.SYSTEM_METADATA,
+            Workflow.WORKFLOW,
+            WorkflowScheme.WORKFLOW_SCHEME,
+            WorkflowSchemeEntry.WORKFLOW_SCHEME_ENTRY,
+            WorkflowTransition.WORKFLOW_TRANSITION,
+            WorkflowTransitionFrom.WORKFLOW_TRANSITION_FROM,
+            WorkflowVersion.WORKFLOW_VERSION,
+            WorkflowVersionStatus.WORKFLOW_VERSION_STATUS
         );
     }
 }

@@ -52,7 +52,7 @@ The worker is a separate module with its own thread pool, switched on by configu
 | Async work | Transactional outbox in Postgres, polled with `FOR UPDATE SKIP LOCKED` — no message broker | [0007](docs/adr/0007-postgres-transactional-outbox.md) |
 | Sessions / caching | Server-side sessions in Postgres (Spring Session JDBC); in-process caches — no Redis | [0008](docs/adr/0008-sessions-and-caching-without-redis.md) |
 | JQL | ANTLR4 grammar → AST → jOOQ conditions | [0009](docs/adr/0009-jql-parser-antlr.md) |
-| Frontend | React + TypeScript + Vite SPA, same origin as the API; **Mantine** components, TanStack Query, React Router; nonce-based style CSP (dnd-kit and a generated OpenAPI client to come) | [0010](docs/adr/0010-react-vite-spa-same-origin.md), [0021](docs/adr/0021-mantine-and-nonce-csp.md) |
+| Frontend | React + TypeScript + Vite SPA, same origin as the API; **Mantine** components, TanStack Query, React Router; nonce-based style CSP; **dnd-kit** for the board (a generated OpenAPI client to come) | [0010](docs/adr/0010-react-vite-spa-same-origin.md), [0021](docs/adr/0021-mantine-and-nonce-csp.md), [0030](docs/adr/0030-kanban-boards-and-rank.md) |
 | Rich text | ProseMirror JSON (Tiptap editor), schema-validated on the server; never HTML | [0011](docs/adr/0011-rich-text-prosemirror-json.md) |
 | Edge | Caddy with a local CA; `https://tracker.test:8443` / `https://auth.test:8443` | [0012](docs/adr/0012-caddy-local-tls-hostnames.md), [0019](docs/adr/0019-configurable-https-port.md) |
 | Observability | JSON logs to stdout; Micrometer metrics + tracing (OTLP); optional Prometheus / Jaeger / Grafana profile | [0013](docs/adr/0013-observability.md) |
@@ -71,7 +71,7 @@ Enforced with `mem_limit` on every Compose service. Measuring actual usage with 
 | PostgreSQL | 256 MB | Small `shared_buffers`; ~100k issues fits easily |
 | Keycloak | 768 MB | Optimised image (`kc.sh build`), heap capped by percentage of container limit |
 | app (API + BFF + worker) | 768 MB | Heap ≈ 60% of limit; Class Data Sharing for faster start |
-| Caddy | 64 MB | |
+| Caddy | 128 MB | Raised from 64 MB in M2 |
 | keycloak-config (one-shot) | 384 MB | Runs for a few seconds at start, then exits |
 | **Core total** | **≈ 1.9 GB** | (plus the one-shot briefly at start) |
 | Prometheus | 192 MB | Optional profile |
@@ -87,7 +87,7 @@ Fallbacks if M0 measurements exceed the budget, in order: tighten JVM heap setti
 
 Pinned in M0 (image digests in `compose.yaml` and the Dockerfiles), kept current by Renovate:
 
-Java 21 (LTS, [ADR-0017](docs/adr/0017-java-21.md)) · Spring Boot 4.1 · Spring Modulith 2.1 · springdoc 3.2 · PostgreSQL 18.6 · Keycloak 26.8 · Caddy 2.11 · keycloak-config-cli 6.5 · Node.js 22 (build only) · React 19 · Mantine 9 · TanStack Query 5 · React Router 8 · Vite 8 · TypeScript 7 · Prometheus 3.15 · Jaeger 2.22 · Grafana 13
+Java 21 (LTS, [ADR-0017](docs/adr/0017-java-21.md)) · Spring Boot 4.1 · Spring Modulith 2.1 · springdoc 3.2 · PostgreSQL 18.6 · Keycloak 26.8 · Caddy 2.11 · keycloak-config-cli 6.5 · ANTLR 4.13 · Node.js 22 (build only) · React 19 · Mantine 9 · Tiptap 3 · TanStack Query 5 · React Router 8 · Vite 8 · TypeScript 7 · Prometheus 3.15 · Jaeger 2.22 · Grafana 13
 
 ## 6. Deliberately not used
 
@@ -106,5 +106,4 @@ Java 21 (LTS, [ADR-0017](docs/adr/0017-java-21.md)) · Spring Boot 4.1 · Spring
 | Item | When | Notes |
 |---|---|---|
 | Attachment storage | P1 | S3-compatible API; self-hosted options re-evaluated then |
-| LexoRank bucket and rebalancing details | M6 ADR | |
 | Log aggregation pipeline | Later | Logs are JSON on stdout; can feed any pipeline |

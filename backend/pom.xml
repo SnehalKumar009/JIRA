@@ -22,6 +22,7 @@
         <spring-modulith.version>2.1.2</spring-modulith.version>
         <springdoc.version>3.2.0</springdoc.version>
         <bucket4j.version>8.22.0</bucket4j.version>
+        <antlr.version>4.13.2</antlr.version>
         <testcontainers-keycloak.version>4.4.0</testcontainers-keycloak.version>
         <!-- Keep in step with the postgres image in compose.yaml. -->
         <jooq-codegen.postgres-image>postgres:18.6-alpine</jooq-codegen.postgres-image>
@@ -91,6 +92,11 @@
             <version>${springdoc.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4-runtime</artifactId>
+            <version>${antlr.version}</version>
+        </dependency>
         <dependency>
             <groupId>com.bucket4j</groupId>
             <artifactId>bucket4j_jdk17-core</artifactId>
@@ -183,6 +189,23 @@
             </plugin>
             <!-- jOOQ classes are generated from the migrated schema and committed (ADR-0022), so builds
                  without Docker (the image build) still compile. Regenerate with scripts/generate-jooq.sh. -->
+            <!-- JQL grammar → parser, generated at build time (ADR-0009). -->
+            <plugin>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4-maven-plugin</artifactId>
+                <version>${antlr.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>antlr4</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <visitor>true</visitor>
+                    <listener>false</listener>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>

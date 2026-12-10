@@ -4,8 +4,10 @@ A Jira-style issue tracker, built as a **production-grade POC**: narrow scope, f
 quality. The goal is to reverse-engineer how Jira works — especially its configuration engine
 (workflows, schemes, fields, JQL) — under its own name.
 
-**Current milestone:** M1 Identity — sign-in through Keycloak (OIDC, MFA), users and groups,
-personal access tokens, audit log. See [MILESTONES.md](MILESTONES.md).
+**Current milestone:** M6 Kanban board — columns mapped to statuses, drag-and-drop transitions and LexoRank ordering
+inside every query, precise error positions, cursor paging and private saved filters. Built on M4
+(issues), M3 (configuration engine), M2 (projects, roles, permissions) and M1 (Keycloak sign-in with
+MFA, access tokens, audit log). See [MILESTONES.md](MILESTONES.md).
 
 ## Quick start
 
@@ -35,7 +37,7 @@ open <https://tracker.test:8443>.
 | [MILESTONES.md](MILESTONES.md) | P0 milestones and exit criteria |
 | [TECH_STACK.md](TECH_STACK.md) | Architecture, stack, memory budget |
 | [docs/adr/](docs/adr/README.md) | Architecture decision records |
-| [docs/runbooks/](docs/runbooks/) | Desktop setup, users and access, operations, observability |
+| [docs/runbooks/](docs/runbooks/) | Desktop setup, users and access, projects and roles, configuration, issues, search, operations, observability |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Ground rules and local development |
 
 ## Stack at a glance
