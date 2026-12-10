@@ -59,6 +59,20 @@ public final class Browser {
                 .POST(HttpRequest.BodyPublishers.ofString(json)));
     }
 
+    public HttpResponse<String> putJson(String path, String json) {
+        return send(withCsrf(HttpRequest.newBuilder(URI.create(appBaseUrl + path)))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json)));
+    }
+
+    public HttpResponse<String> patchJson(String path, String json) {
+        return send(withCsrf(HttpRequest.newBuilder(URI.create(appBaseUrl + path)))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .method("PATCH", HttpRequest.BodyPublishers.ofString(json)));
+    }
+
     public HttpResponse<String> postJsonWithoutCsrf(String path, String json) {
         return send(HttpRequest.newBuilder(URI.create(appBaseUrl + path))
                 .header("Content-Type", "application/json")

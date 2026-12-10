@@ -7,8 +7,15 @@ package dev.tracker.jooq.tables;
 import dev.tracker.jooq.Keys;
 import dev.tracker.jooq.Public;
 import dev.tracker.jooq.tables.AppGroup.AppGroupPath;
+import dev.tracker.jooq.tables.ChangeGroup.ChangeGroupPath;
+import dev.tracker.jooq.tables.Comment.CommentPath;
+import dev.tracker.jooq.tables.Component.ComponentPath;
 import dev.tracker.jooq.tables.GroupMembership.GroupMembershipPath;
+import dev.tracker.jooq.tables.Issue.IssuePath;
 import dev.tracker.jooq.tables.PersonalAccessToken.PersonalAccessTokenPath;
+import dev.tracker.jooq.tables.Project.ProjectPath;
+import dev.tracker.jooq.tables.RoleActor.RoleActorPath;
+import dev.tracker.jooq.tables.SavedFilter.SavedFilterPath;
 import dev.tracker.jooq.tables.records.AppUserRecord;
 
 import java.time.OffsetDateTime;
@@ -189,6 +196,45 @@ public class AppUser extends TableImpl<AppUserRecord> {
         return Arrays.asList(Keys.APP_USER_IDP_SUBJECT_KEY);
     }
 
+    private transient ChangeGroupPath _changeGroup;
+
+    /**
+     * Get the implicit to-many join path to the
+     * <code>public.change_group</code> table
+     */
+    public ChangeGroupPath changeGroup() {
+        if (_changeGroup == null)
+            _changeGroup = new ChangeGroupPath(this, null, Keys.CHANGE_GROUP__CHANGE_GROUP_AUTHOR_ID_FKEY.getInverseKey());
+
+        return _changeGroup;
+    }
+
+    private transient CommentPath _comment;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.comment</code>
+     * table
+     */
+    public CommentPath comment() {
+        if (_comment == null)
+            _comment = new CommentPath(this, null, Keys.COMMENT__COMMENT_AUTHOR_ID_FKEY.getInverseKey());
+
+        return _comment;
+    }
+
+    private transient ComponentPath _component;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.component</code>
+     * table
+     */
+    public ComponentPath component() {
+        if (_component == null)
+            _component = new ComponentPath(this, null, Keys.COMPONENT__COMPONENT_LEAD_USER_ID_FKEY.getInverseKey());
+
+        return _component;
+    }
+
     private transient GroupMembershipPath _groupMembership;
 
     /**
@@ -202,6 +248,45 @@ public class AppUser extends TableImpl<AppUserRecord> {
         return _groupMembership;
     }
 
+    private transient IssuePath _issueAssigneeIdFkey;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.issue</code>
+     * table, via the <code>issue_assignee_id_fkey</code> key
+     */
+    public IssuePath issueAssigneeIdFkey() {
+        if (_issueAssigneeIdFkey == null)
+            _issueAssigneeIdFkey = new IssuePath(this, null, Keys.ISSUE__ISSUE_ASSIGNEE_ID_FKEY.getInverseKey());
+
+        return _issueAssigneeIdFkey;
+    }
+
+    private transient IssuePath _issueDeletedByFkey;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.issue</code>
+     * table, via the <code>issue_deleted_by_fkey</code> key
+     */
+    public IssuePath issueDeletedByFkey() {
+        if (_issueDeletedByFkey == null)
+            _issueDeletedByFkey = new IssuePath(this, null, Keys.ISSUE__ISSUE_DELETED_BY_FKEY.getInverseKey());
+
+        return _issueDeletedByFkey;
+    }
+
+    private transient IssuePath _issueReporterIdFkey;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.issue</code>
+     * table, via the <code>issue_reporter_id_fkey</code> key
+     */
+    public IssuePath issueReporterIdFkey() {
+        if (_issueReporterIdFkey == null)
+            _issueReporterIdFkey = new IssuePath(this, null, Keys.ISSUE__ISSUE_REPORTER_ID_FKEY.getInverseKey());
+
+        return _issueReporterIdFkey;
+    }
+
     private transient PersonalAccessTokenPath _personalAccessToken;
 
     /**
@@ -213,6 +298,45 @@ public class AppUser extends TableImpl<AppUserRecord> {
             _personalAccessToken = new PersonalAccessTokenPath(this, null, Keys.PERSONAL_ACCESS_TOKEN__PERSONAL_ACCESS_TOKEN_USER_ID_FKEY.getInverseKey());
 
         return _personalAccessToken;
+    }
+
+    private transient ProjectPath _project;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.project</code>
+     * table
+     */
+    public ProjectPath project() {
+        if (_project == null)
+            _project = new ProjectPath(this, null, Keys.PROJECT__PROJECT_LEAD_USER_ID_FKEY.getInverseKey());
+
+        return _project;
+    }
+
+    private transient RoleActorPath _roleActor;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.role_actor</code>
+     * table
+     */
+    public RoleActorPath roleActor() {
+        if (_roleActor == null)
+            _roleActor = new RoleActorPath(this, null, Keys.ROLE_ACTOR__ROLE_ACTOR_USER_ID_FKEY.getInverseKey());
+
+        return _roleActor;
+    }
+
+    private transient SavedFilterPath _savedFilter;
+
+    /**
+     * Get the implicit to-many join path to the
+     * <code>public.saved_filter</code> table
+     */
+    public SavedFilterPath savedFilter() {
+        if (_savedFilter == null)
+            _savedFilter = new SavedFilterPath(this, null, Keys.SAVED_FILTER__SAVED_FILTER_OWNER_ID_FKEY.getInverseKey());
+
+        return _savedFilter;
     }
 
     /**

@@ -8,6 +8,7 @@ import dev.tracker.jooq.Keys;
 import dev.tracker.jooq.Public;
 import dev.tracker.jooq.tables.AppUser.AppUserPath;
 import dev.tracker.jooq.tables.GroupMembership.GroupMembershipPath;
+import dev.tracker.jooq.tables.RoleActor.RoleActorPath;
 import dev.tracker.jooq.tables.records.AppGroupRecord;
 
 import java.time.OffsetDateTime;
@@ -163,6 +164,19 @@ public class AppGroup extends TableImpl<AppGroupRecord> {
             _groupMembership = new GroupMembershipPath(this, null, Keys.GROUP_MEMBERSHIP__GROUP_MEMBERSHIP_GROUP_ID_FKEY.getInverseKey());
 
         return _groupMembership;
+    }
+
+    private transient RoleActorPath _roleActor;
+
+    /**
+     * Get the implicit to-many join path to the <code>public.role_actor</code>
+     * table
+     */
+    public RoleActorPath roleActor() {
+        if (_roleActor == null)
+            _roleActor = new RoleActorPath(this, null, Keys.ROLE_ACTOR__ROLE_ACTOR_GROUP_ID_FKEY.getInverseKey());
+
+        return _roleActor;
     }
 
     /**

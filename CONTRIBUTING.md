@@ -27,6 +27,7 @@
 | Full stack | `docker compose up -d --wait` |
 | Regenerate jOOQ classes after a migration | `scripts/generate-jooq.sh` |
 | Full-stack checks | `scripts/smoke-test.sh`, `scripts/test-login.sh`, `scripts/test-persistence.sh`, `scripts/measure-memory.sh` |
+| Scale check (throwaway second stack) | `scripts/scale-test.sh` (`--keep` to explore it at https://tracker.test:9443) |
 
 ## CI
 

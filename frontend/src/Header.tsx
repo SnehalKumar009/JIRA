@@ -1,4 +1,4 @@
-import { Avatar, Group, Menu, Text, UnstyledButton } from "@mantine/core";
+import { Anchor, Avatar, Group, Menu, Text, UnstyledButton } from "@mantine/core";
 import { useState } from "react";
 import { Link } from "react-router";
 import { signOut } from "./api";
@@ -18,9 +18,22 @@ export function Header({ me }: { me: Me }) {
 
   return (
     <Group h="100%" px="md" justify="space-between">
-      <Text component={Link} to="/" fw={700} size="lg" c="inherit" td="none">
-        Tracker
-      </Text>
+      <Group gap="lg">
+        <Text component={Link} to="/" fw={700} size="lg" c="inherit" td="none">
+          Tracker
+        </Text>
+        <Anchor component={Link} to="/projects" size="sm">
+          Projects
+        </Anchor>
+        <Anchor component={Link} to="/search" size="sm">
+          Search
+        </Anchor>
+        {me.admin && (
+          <Anchor component={Link} to="/admin/config" size="sm">
+            Configuration
+          </Anchor>
+        )}
+      </Group>
       <Menu position="bottom-end" width={240}>
         <Menu.Target>
           <UnstyledButton aria-label="Account menu">

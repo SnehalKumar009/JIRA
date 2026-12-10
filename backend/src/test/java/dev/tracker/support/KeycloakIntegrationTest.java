@@ -128,7 +128,25 @@ public abstract class KeycloakIntegrationTest {
         return new TestUser(id, username, password);
     }
 
-    protected record TestUser(String keycloakId, String username, String password) {}
+    public record TestUser(String keycloakId, String username, String password) {}
+
+    /** Creates a Keycloak user and signs them in, so the app knows them. */
+    protected static SignedIn signedIn(boolean admin) {
+        TestUser user = createUser(admin);
+        Browser browser = new Browser(appUrl("")).signIn(user.username(), user.password());
+        String id = SignedIn.read(browser.get("/api/v1/me").body()).get("id").asString();
+        return new SignedIn(user, UUID.fromString(id), browser);
+    }
+
+    /** A Keycloak group, created if missing. */
+    protected static String ensureKeycloakGroup(String name) {
+        if (realm().groups().groups(name, 0, 1).isEmpty()) {
+            org.keycloak.representations.idm.GroupRepresentation group = new org.keycloak.representations.idm.GroupRepresentation();
+            group.setName(name);
+            realm().groups().add(group).close();
+        }
+        return realm().groups().groups(name, 0, 1).getFirst().getId();
+    }
 
     private static int freePort() {
         try (ServerSocket socket = new ServerSocket(0)) {

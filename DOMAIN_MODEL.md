@@ -47,7 +47,7 @@ Project ── IssueCounter                 Issue ──▶ Project, IssueType, 
 BOARD & SEARCH                          Issue ──< CustomFieldValue ──▶ FieldDefinition
 ──────────────                          Issue ──< Comment, Watcher, Vote, Attachment, Label
 Filter (owner, JQL, shares)             Issue ──< IssueLink >── Issue   (──▶ IssueLinkType)
-Board ──▶ Filter                        Issue ──< ChangeGroup ──< ChangeItem
+Board ──▶ Project (own JQL)             Issue ──< ChangeGroup ──< ChangeItem
 Board ──< Column (→ statuses, WIP)      IssueKeyHistory (old keys after moves)
 Board ──< QuickFilter (JQL)
                                         PLATFORM
@@ -80,7 +80,7 @@ Attributes listed are the essential ones; every entity also has an immutable int
 
 | Entity | Key attributes | Notes |
 |---|---|---|
-| **Project** | key, name, type, lead, archived, issue_type_scheme, workflow_scheme, permission_scheme | Holds no config of its own — points at schemes |
+| **Project** | key, name, type, lead, archived, issue_type_scheme, workflow_scheme, permission_scheme | Holds no config of its own — points at schemes. *As built (ADR-0026): the permission-scheme pointer is stored by the access module.* |
 | **ProjectKeyHistory** | project, old_key | Old keys keep resolving after a rename |
 | **IssueCounter** | project, next_number | Allocates issue numbers safely under concurrency |
 | **Component** | project, name, lead | |
@@ -107,7 +107,7 @@ Attributes listed are the essential ones; every entity also has an immutable int
 | Entity | Key attributes | Notes |
 |---|---|---|
 | **Issue** | project, number, issue_type, status, summary, description, priority, resolution, assignee, reporter, parent, rank, labels, components, due_date, story_points, resolved_at, deleted_at, version | `version` is for optimistic locking; key derived as `project.key-number` |
-| **IssueKeyHistory** | issue, old_key | Written when an issue moves project |
+| **IssueKeyHistory** | issue, old_key | Written when an issue moves project. *Not built in P0: issues don't move between projects yet; project renames are covered by project key history (ADR-0028).* |
 | **CustomFieldValue** | issue, field, typed value | One logical value (or set of values) per issue per field |
 | **Comment** | issue, author, body (rich text), edited_at, deleted_at | |
 | **Watcher** / **Vote** | issue, user | |
@@ -122,7 +122,7 @@ Attributes listed are the essential ones; every entity also has an immutable int
 | Entity | Key attributes | Notes |
 |---|---|---|
 | **Filter** | name, owner, JQL, shares | Boards are built on filters |
-| **Board** | name, type (Kanban), filter | Visibility follows the filter's permission filtering |
+| **Board** | project, name, type (Kanban), JQL, default swimlanes | Belongs to a project (ADR-0030); cards follow the JQL permission filtering |
 | **Column** | board, name, order, statuses, WIP min / max | One status maps to at most one column per board |
 | **QuickFilter** | board, name, JQL | |
 
@@ -141,7 +141,7 @@ Attributes listed are the essential ones; every entity also has an immutable int
 |---|---|---|---|
 | **D1** | Issue identity | Immutable internal ID is the identity; the key `PROJ-123` is a derived label. Numbers come from a per-project counter, allocated safely under concurrency. Old keys go to `IssueKeyHistory` | Keys change when issues move project; links and bookmarks must keep working |
 | **D2** | Statuses are global | A status is one shared object used by many workflows; each belongs to a status category | Makes cross-project JQL (`status = "In Progress"`) and board column mapping work; reports rely on categories, not names |
-| **D3** | Workflows are immutable versions | Editing creates a new version; schemes point to a version; issues store only their status. Publishing a version that drops an in-use status requires a status mapping. **Invariant:** an issue's status always exists in its current workflow | Workflows can change while issues are live without corrupting them |
+| **D3** | Workflows are immutable versions *(as built: schemes point at the workflow; its latest published version is live — ADR-0027)* | Editing creates a new version; schemes point to a version; issues store only their status. Publishing a version that drops an in-use status requires a status mapping. **Invariant:** an issue's status always exists in its current workflow | Workflows can change while issues are live without corrupting them |
 | **D4** | Transition rules are configuration | Conditions, validators, post-functions are each a *type + parameters*, executed by the engine | Rules are data, not code; becomes the extension point for automation |
 | **D5** | Hierarchy by issue-type level | Optional `parent` on Issue; **a parent is exactly one level above its child**; sub-tasks share their parent's project | One simple rule covers Epic → Story → Sub-task and allows deeper levels later |
 | **D6** | System vs custom fields | System fields are real attributes of Issue; custom fields are `FieldDefinition` + `FieldContext` + typed `CustomFieldValue`; a **field registry** presents both uniformly to JQL, screens, and history | Fast, typed core fields plus unlimited configurable ones, behind one query language. Physical layout decided with the tech stack |

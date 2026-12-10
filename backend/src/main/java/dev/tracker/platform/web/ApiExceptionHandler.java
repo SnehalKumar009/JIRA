@@ -1,6 +1,7 @@
 package dev.tracker.platform.web;
 
 import dev.tracker.platform.RequestId;
+import dev.tracker.platform.RichText;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +23,13 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
+
+    /** Rejected rich text is the caller's mistake: report what is wrong with it. */
+    @ExceptionHandler(RichText.InvalidRichTextException.class)
+    ResponseEntity<Object> handleInvalidRichText(RichText.InvalidRichTextException ex, WebRequest request) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        return createResponseEntity(problem, new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+    }
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<Object> handleUnexpected(Exception ex, WebRequest request) {

@@ -14,7 +14,7 @@ The stack runs on the developer desktop with less than 3 GB available. Two JVMs 
   | PostgreSQL | 256 MB |
   | Keycloak | 768 MB |
   | app (API + BFF + worker) | 768 MB |
-  | Caddy | 64 MB |
+  | Caddy | 128 MB (raised from 64 MB in M2) |
   | Prometheus / Jaeger (optional) | 192 MB each |
   | Grafana (optional) | 256 MB |
 
@@ -48,3 +48,13 @@ The stack runs on the developer desktop with less than 3 GB available. Two JVMs 
 | **With observability** | **~1.05 GiB** | |
 
 Re-measure as features land; the fallbacks above have not been needed.
+
+## Re-measured (M2, 2026-12-10)
+
+| Service | Used | Limit |
+|---|---|---|
+| app | ~280 MiB | 768 MiB |
+| Keycloak | ~585 MiB | 768 MiB (76%: watch) |
+| PostgreSQL | ~55 MiB | 256 MiB |
+| Caddy | ~58 MiB | 64 → **128 MiB** (was at 90%) |
+| **Core** | **~980 MiB** | |

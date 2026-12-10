@@ -53,8 +53,13 @@ public class UserRepository {
                 .execute();
     }
 
-    /** Replaces the user's group memberships with exactly {@code names}, creating unknown groups. */
-    void replaceGroups(UUID userId, Set<String> names) {
+    /**
+     * Replaces the user's group memberships with exactly {@code names}, creating unknown groups.
+     *
+     * @return whether the memberships changed
+     */
+    boolean replaceGroups(UUID userId, Set<String> names) {
+        Set<String> before = Set.copyOf(groupNames(userId));
         if (!names.isEmpty()) {
             var insert = dsl.insertInto(APP_GROUP, APP_GROUP.NAME);
             for (String name : names) {
@@ -80,6 +85,7 @@ public class UserRepository {
             }
             insert.onConflictDoNothing().execute();
         }
+        return !before.equals(names);
     }
 
     public List<String> groupNames(UUID userId) {
